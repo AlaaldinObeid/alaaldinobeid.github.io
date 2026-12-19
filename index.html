@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360 Days</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#16302b;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 16px}
+h1{font-size:26px;margin:0;line-height:1.3}
+h2{font-size:20px;margin:0 0 12px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid #b9c9c4;background:#fff;color:#16302b;padding:8px 14px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+nav button{padding:8px 4px;font-weight:600}
+nav button[aria-pressed=true]{background:#0f5c4d;color:#fff;border-color:#0f5c4d}
+section{background:#fff;border:1px solid #d8e2df;border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:0 0 12px}
+input,select{display:block;width:100%;min-width:0;min-height:46px;margin-top:4px;font:inherit;padding:8px 10px;border:1px solid #9fb3ad;border-radius:10px;background:#fff;color:#16302b;-webkit-appearance:none;appearance:none}
+.row{display:grid;grid-template-columns:1fr 1.7fr 1.3fr;gap:8px}
+.check{display:flex;align-items:center;gap:10px;font-weight:400}
+.check input{width:24px;height:24px;min-height:0;margin:0;flex:none;-webkit-appearance:auto;appearance:auto;accent-color:#0f5c4d}
+output{display:block;background:#e6f1ee;border-radius:10px;padding:12px 14px;margin-top:4px}
+output b{font-size:21px;display:block;line-height:1.5}
+output div+div{margin-top:8px}
+.err{color:#a3261b;font-weight:600}
+footer{font-size:14px;color:#4c635d}
+:focus-visible{outline:3px solid #d28a1e;outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1 data-t="title"></h1><button id="lang" type="button"></button></header>
+<nav>
+<button type="button" data-tab="conv" data-t="tConv"></button>
+<button type="button" data-tab="diff" data-t="tDiff"></button>
+<button type="button" data-tab="cont" data-t="tCont"></button>
+</nav>
+
+<div id="conv">
+<section><h2 data-t="g2h"></h2>
+<label><span data-t="gdate"></span><input type="date" id="g"></label>
+<output id="gOut"></output></section>
+<section><h2 data-t="h2g"></h2>
+<div class="row">
+<label><span data-t="day"></span><select id="hd"></select></label>
+<label><span data-t="month"></span><select id="hm"></select></label>
+<label><span data-t="year"></span><select id="hy"></select></label>
+</div>
+<output id="hOut"></output></section>
+</div>
+
+<div id="diff" hidden>
+<section><h2 data-t="tDiff"></h2>
+<label><span data-t="from"></span><input type="date" id="a"></label>
+<label><span data-t="to"></span><input type="date" id="b"></label>
+<label class="check"><input type="checkbox" id="inc"><span data-t="inc"></span></label>
+<output id="dOut"></output></section>
+</div>
+
+<div id="cont" hidden>
+<section><h2 data-t="tCont"></h2>
+<label><span data-t="start"></span><input type="date" id="cs"></label>
+<label><span data-t="dur"></span><input type="number" id="cd" inputmode="numeric" min="1" max="20000" value="360"></label>
+<label><span data-t="ext"></span><input type="number" id="ce" inputmode="numeric" min="0" max="20000" value="0"></label>
+<output id="cOut"></output></section>
+</div>
+<footer data-t="foot"></footer>
+</main>
+<script>
+(function(){
+var T={
+ar:{title:'360 يوم',other:'English',tConv:'تحويل التاريخ',tDiff:'بين تاريخين',tCont:'مدة العقد',g2h:'من ميلادي إلى هجري',h2g:'من هجري إلى ميلادي',gdate:'التاريخ الميلادي',day:'اليوم',month:'الشهر',year:'السنة',from:'من تاريخ',to:'إلى تاريخ',inc:'احتساب يوم البداية ضمن المدة',start:'تاريخ بداية العقد',dur:'مدة العقد بالأيام',ext:'أيام التمديد',days:'عدد الأيام',work:'أيام العمل (دون الجمعة والسبت)',end:'تاريخ النهاية',hij:'الموافق هجريًا',gone:'المدة المنقضية حتى اليوم',left:'الأيام المتبقية',of:'من',bad:'أدخل تاريخًا صحيحًا.',order:'تاريخ النهاية قبل تاريخ البداية.',no30:'هذا الشهر الهجري 29 يومًا فقط.',badDur:'أدخل مدة من 1 إلى 20000 يوم.',foot:'التحويل الهجري وفق تقويم أم القرى. أيام العمل لا تستثني الإجازات الرسمية، ويُحتسب يوم البداية ضمن مدة العقد. لا يجمع التطبيق أي بيانات.'},
+en:{title:'360 Days',other:'العربية',tConv:'Convert',tDiff:'Between dates',tCont:'Contract',g2h:'Gregorian to Hijri',h2g:'Hijri to Gregorian',gdate:'Gregorian date',day:'Day',month:'Month',year:'Year',from:'From',to:'To',inc:'Count the start day',start:'Contract start date',dur:'Contract duration in days',ext:'Extension days',days:'Days',work:'Working days (excluding Friday and Saturday)',end:'End date',hij:'Hijri date',gone:'Elapsed as of today',left:'Days remaining',of:'of',bad:'Enter a valid date.',order:'The end date is before the start date.',no30:'This Hijri month has only 29 days.',badDur:'Enter a duration from 1 to 20000 days.',foot:'Hijri dates use the Umm al-Qura calendar. Working days do not exclude public holidays. The start day counts as part of the contract. This app collects no data.'}};
+var M={ar:['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'],en:['Muharram','Safar','Rabi I','Rabi II','Jumada I','Jumada II','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah']};
+var D=864e5,L='ar',tab='conv',$=function(i){return document.getElementById(i)};
+var hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+function hij(t){var o={};hf.formatToParts(new Date(t)).forEach(function(p){o[p.type]=parseInt(p.value,10)});return{d:o.day,m:o.month,y:o.year}}
+function toG(y,m,d){
+ var t=Date.UTC(622,6,19)+Math.round((y-1)*354.36707+(m-1)*29.5306+d-1)*D;
+ for(var k=0;k<=6;k++)for(var s=-1;s<=1;s+=2){var h=hij(t+s*k*D);if(h.y===y&&h.m===m&&h.d===d)return t+s*k*D}
+ return null}
+function val(i){var v=$(i).value;if(!/^\d{4}-\d\d-\d\d$/.test(v))return null;var p=v.split('-');if(+p[0]<1900||+p[0]>2077)return null;return Date.UTC(+p[0],p[1]-1,+p[2])}
+function today(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function gs(t){return new Intl.DateTimeFormat(L==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(t))}
+function hs(t){var h=hij(t);return h.d+' '+M[L][h.m-1]+' '+h.y+(L==='ar'?' هـ':' AH')}
+function out(i,rows){var o=$(i);o.textContent='';rows.forEach(function(r){var d=document.createElement('div');if(r.length===1){d.className='err';d.textContent=r[0]}else{d.textContent=r[0];var b=document.createElement('b');b.textContent=r[1];d.appendChild(b)}o.appendChild(d)})}
+function calc(){
+ var t=T[L],g=val('g');
+ out('gOut',g===null?[[t.bad]]:[[t.hij,hs(g)]]);
+ var r=toG(+$('hy').value,+$('hm').value,+$('hd').value);
+ out('hOut',r===null?[[t.no30]]:[[t.gdate,gs(r)]]);
+ var a=val('a'),b=val('b');
+ if(a===null||b===null)out('dOut',[[t.bad]]);
+ else if(b<a)out('dOut',[[t.order]]);
+ else{var inc=$('inc').checked,w=0;for(var x=inc?a:a+D;x<=b;x+=D){var k=new Date(x).getUTCDay();if(k!==5&&k!==6)w++}
+  out('dOut',[[t.days,String((b-a)/D+(inc?1:0))],[t.work,String(w)]])}
+ var s=val('cs'),d=Number($('cd').value),e=Number($('ce').value||0);
+ if(s===null)out('cOut',[[t.bad]]);
+ else if(!(Number.isInteger(d)&&d>0&&d<=20000&&Number.isInteger(e)&&e>=0&&e<=20000))out('cOut',[[t.badDur]]);
+ else{var n=d+e,z=s+(n-1)*D,p=Math.max(0,Math.min(n,(today()-s)/D+1));
+  out('cOut',[[t.end,gs(z)],[t.hij,hs(z)],[t.gone,p+' '+t.of+' '+n+' ('+(p/n*100).toFixed(1)+'%)'],[t.left,String(n-p)]])}
+}
+function draw(){
+ var t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=t.title;
+ document.querySelectorAll('[data-t]').forEach(function(x){x.textContent=t[x.getAttribute('data-t')]});
+ $('lang').textContent=t.other;$('lang').lang=L==='ar'?'en':'ar';
+ Array.prototype.forEach.call($('hm').options,function(o,i){o.textContent=M[L][i]});
+ document.querySelectorAll('[data-tab]').forEach(function(x){var on=x.getAttribute('data-tab')===tab;x.setAttribute('aria-pressed',on);$(x.getAttribute('data-tab')).hidden=!on});
+ calc()}
+function fill(i,a,b){for(var n=a;n<=b;n++)$(i).add(new Option(n,n))}
+fill('hd',1,30);fill('hm',1,12);fill('hy',1350,1500);
+var n=today(),h=hij(n);
+$('g').value=$('a').value=$('cs').value=iso(n);$('b').value=iso(n+30*D);$('hd').value=h.d;$('hm').value=h.m;$('hy').value=h.y;
+document.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',calc);x.addEventListener('change',calc)});
+document.querySelectorAll('[data-tab]').forEach(function(x){x.addEventListener('click',function(){tab=x.getAttribute('data-tab');draw()})});
+$('lang').addEventListener('click',function(){L=L==='ar'?'en':'ar';draw()});
+window.__t={hij:hij,toG:toG};
+draw();
+})();
+</script>
+</body>
+</html>
