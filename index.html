@@ -29,6 +29,7 @@ output div+div{margin-top:8px}
 .err{color:#a3261b;font-weight:600}
 #auth{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;min-height:44px}
 #login{background:#0f5c4d;color:#fff;border-color:#0f5c4d;flex:none}
+footer a{color:#0f5c4d}
 footer{font-size:14px;color:#4c635d}
 :focus-visible{outline:3px solid #d28a1e;outline-offset:2px}
 [hidden]{display:none!important}
@@ -72,13 +73,13 @@ footer{font-size:14px;color:#4c635d}
 <label><span data-t="ext"></span><input type="number" id="ce" inputmode="numeric" min="0" max="20000" value="0"></label>
 <output id="cOut"></output></section>
 </div>
-<footer data-t="foot"></footer>
+<footer><span data-t="foot"></span> <a href="legal.html" data-t="legal"></a></footer>
 </main>
 <script>
 (function(){
 var T={
-ar:{title:'360 يوم',other:'English',tConv:'تحويل التاريخ',tDiff:'بين تاريخين',tCont:'مدة العقد',g2h:'من ميلادي إلى هجري',h2g:'من هجري إلى ميلادي',gdate:'التاريخ الميلادي',day:'اليوم',month:'الشهر',year:'السنة',from:'من تاريخ',to:'إلى تاريخ',inc:'احتساب يوم البداية ضمن المدة',start:'تاريخ بداية العقد',dur:'مدة العقد بالأيام',ext:'أيام التمديد',days:'عدد الأيام',work:'أيام العمل (دون الجمعة والسبت)',end:'تاريخ النهاية',hij:'الموافق هجريًا',gone:'المدة المنقضية حتى اليوم',left:'الأيام المتبقية',of:'من',bad:'أدخل تاريخًا صحيحًا.',order:'تاريخ النهاية قبل تاريخ البداية.',no30:'هذا الشهر الهجري 29 يومًا فقط.',badDur:'أدخل مدة من 1 إلى 20000 يوم.',foot:'التحويل الهجري وفق تقويم أم القرى. أيام العمل لا تستثني الإجازات الرسمية، ويُحتسب يوم البداية ضمن مدة العقد. تسجيل الدخول عبر Pi للتعرّف على اسم المستخدم فقط، ولا تُحفظ التواريخ التي تدخلها.',login:'الدخول بحساب Pi',guest:'يمكنك استخدام الحاسبة دون تسجيل.',busy:'جارٍ تسجيل الدخول…',hi:'مرحبًا',fail:'تعذّر الدخول. افتح التطبيق من Pi Browser وحاول مجددًا.'},
-en:{title:'360 Days',other:'العربية',tConv:'Convert',tDiff:'Between dates',tCont:'Contract',g2h:'Gregorian to Hijri',h2g:'Hijri to Gregorian',gdate:'Gregorian date',day:'Day',month:'Month',year:'Year',from:'From',to:'To',inc:'Count the start day',start:'Contract start date',dur:'Contract duration in days',ext:'Extension days',days:'Days',work:'Working days (excluding Friday and Saturday)',end:'End date',hij:'Hijri date',gone:'Elapsed as of today',left:'Days remaining',of:'of',bad:'Enter a valid date.',order:'The end date is before the start date.',no30:'This Hijri month has only 29 days.',badDur:'Enter a duration from 1 to 20000 days.',foot:'Hijri dates use the Umm al-Qura calendar. Working days do not exclude public holidays. The start day counts as part of the contract. Pi sign-in is used only to recognise your username; the dates you enter are not stored.',login:'Sign in with Pi',guest:'You can use the calculator without signing in.',busy:'Signing in…',hi:'Welcome',fail:'Sign-in failed. Open the app in Pi Browser and try again.'}};
+ar:{title:'360 يوم',other:'English',tConv:'تحويل التاريخ',tDiff:'بين تاريخين',tCont:'مدة العقد',g2h:'من ميلادي إلى هجري',h2g:'من هجري إلى ميلادي',gdate:'التاريخ الميلادي',day:'اليوم',month:'الشهر',year:'السنة',from:'من تاريخ',to:'إلى تاريخ',inc:'احتساب يوم البداية ضمن المدة',start:'تاريخ بداية العقد',dur:'مدة العقد بالأيام',ext:'أيام التمديد',days:'عدد الأيام',work:'أيام العمل (دون الجمعة والسبت)',end:'تاريخ النهاية',hij:'الموافق هجريًا',gone:'المدة المنقضية حتى اليوم',left:'الأيام المتبقية',of:'من',bad:'أدخل تاريخًا صحيحًا.',order:'تاريخ النهاية قبل تاريخ البداية.',no30:'هذا الشهر الهجري 29 يومًا فقط.',badDur:'أدخل مدة من 1 إلى 20000 يوم.',foot:'التحويل الهجري وفق تقويم أم القرى. أيام العمل لا تستثني الإجازات الرسمية، ويُحتسب يوم البداية ضمن مدة العقد. تسجيل الدخول عبر Pi للتعرّف على اسم المستخدم فقط، ولا تُحفظ التواريخ التي تدخلها.',legal:'الخصوصية والشروط',login:'الدخول بحساب Pi',guest:'يمكنك استخدام الحاسبة دون تسجيل.',busy:'جارٍ تسجيل الدخول…',hi:'مرحبًا',fail:'تعذّر الدخول. افتح التطبيق من Pi Browser وحاول مجددًا.'},
+en:{title:'360 Days',other:'العربية',tConv:'Convert',tDiff:'Between dates',tCont:'Contract',g2h:'Gregorian to Hijri',h2g:'Hijri to Gregorian',gdate:'Gregorian date',day:'Day',month:'Month',year:'Year',from:'From',to:'To',inc:'Count the start day',start:'Contract start date',dur:'Contract duration in days',ext:'Extension days',days:'Days',work:'Working days (excluding Friday and Saturday)',end:'End date',hij:'Hijri date',gone:'Elapsed as of today',left:'Days remaining',of:'of',bad:'Enter a valid date.',order:'The end date is before the start date.',no30:'This Hijri month has only 29 days.',badDur:'Enter a duration from 1 to 20000 days.',foot:'Hijri dates use the Umm al-Qura calendar. Working days do not exclude public holidays. The start day counts as part of the contract. Pi sign-in is used only to recognise your username; the dates you enter are not stored.',legal:'Privacy and terms',login:'Sign in with Pi',guest:'You can use the calculator without signing in.',busy:'Signing in…',hi:'Welcome',fail:'Sign-in failed. Open the app in Pi Browser and try again.'}};
 var M={ar:['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'],en:['Muharram','Safar','Rabi I','Rabi II','Jumada I','Jumada II','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah']};
 var D=864e5,L='ar',tab='conv',$=function(i){return document.getElementById(i)};
 var hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
@@ -123,10 +124,13 @@ $('g').value=$('a').value=$('cs').value=iso(n);$('b').value=iso(n+30*D);$('hd').
 document.querySelectorAll('input,select').forEach(function(x){x.addEventListener('input',calc);x.addEventListener('change',calc)});
 document.querySelectorAll('[data-tab]').forEach(function(x){x.addEventListener('click',function(){tab=x.getAttribute('data-tab');draw()})});
 $('lang').addEventListener('click',function(){L=L==='ar'?'en':'ar';draw()});
-/* Pi sign-in: the identity shown comes only from App Studio's verified reply. */
+/* Pi sign-in. The name is used only to greet the user; nothing is unlocked by it.
+   App Studio verifies tokens of the App Studio version. For the Developer Portal
+   version it can refuse them, so the greeting then uses the name from the Pi SDK.
+   Any future paid or private feature must verify the token on a server. */
 var LOGIN='https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login';
-var state='guest',user=null,session=null,attempt=0,ready=null;
-function showAuth(){var t=T[L];$('who').textContent=state==='in'?t.hi+' '+user.username:t[state];$('login').hidden=state==='in'||state==='busy'}
+var reason='',state='guest',user=null,session=null,attempt=0,ready=null;
+function showAuth(){var t=T[L];$('who').textContent=state==='in'?t.hi+' '+user.username:t[state]+(state==='fail'&&reason?' ('+reason+')':'');$('login').hidden=state==='in'||state==='busy'}
 function setState(x){state=x;showAuth()}
 function onIncompletePaymentFound(){/* This app takes no payments. */}
 async function signIn(){
@@ -139,13 +143,17 @@ async function signIn(){
   await ready;
   var auth=await window.Pi.authenticate(['username'],onIncompletePaymentFound);
   if(me!==attempt)return;
-  var res=await fetch(LOGIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessToken:auth.accessToken})});
-  if(!res.ok)throw new Error('Login '+res.status);
-  var data=await res.json();
+  var found=null;
+  try{
+   var res=await fetch(LOGIN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessToken:auth.accessToken})});
+   if(res.ok){var data=await res.json();if(data.sessionToken&&data.user&&data.user.username){session=data.sessionToken;found=data.user}}
+   else console.warn('App Studio login '+res.status);
+  }catch(x){console.warn(x)}
   if(me!==attempt)return;
-  if(!data.sessionToken||!data.user||!data.user.username)throw new Error('Bad login reply');
-  session=data.sessionToken;user=data.user;setState('in');
- }catch(e){console.error(e);if(me===attempt)setState('fail')}
+  if(!found&&auth.user&&auth.user.username)found={username:auth.user.username};
+  if(!found)throw new Error('No username');
+  user=found;setState('in');
+ }catch(e){console.error(e);if(me===attempt){reason=String(e&&e.message||e).slice(0,90);setState('fail')}}
  finally{clearTimeout(timer)}
 }
 $('login').addEventListener('click',signIn);
